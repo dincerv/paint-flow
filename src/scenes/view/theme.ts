@@ -138,18 +138,8 @@ export function tileEdge(paint: number): { groove: number; contour: number } {
   };
 }
 
-/**
- * Pale version of a palette for cards of levels that are not finished yet: the picture is there as a
- * hint, in light warm tones only. Colors are ranked by luminance, so different cells stay different.
- */
-export function palePalette(palette: number[]): number[] {
-  const ranked = palette.map((c, i) => ({ i, l: luminance(c) })).sort((a, b) => a.l - b.l);
-  const out = new Array<number>(palette.length);
-  ranked.forEach(({ i }, rank) => {
-    out[i] = mix(0xc3b6a3, 0xf4eee3, palette.length === 1 ? 0.5 : rank / (palette.length - 1));
-  });
-  return out;
-}
+/** A little lighter, for cards of levels that are not finished yet: a hint of the picture, not the picture itself. */
+export const palePalette = (palette: number[]): number[] => palette.map((c) => mix(c, THEME.ivory, 0.28));
 
 /** Gives cells without a color (the corners) that of their nearest neighbor, so a drawn board is a full square. */
 export function fillVoids(cells: readonly number[], size: number): number[] {

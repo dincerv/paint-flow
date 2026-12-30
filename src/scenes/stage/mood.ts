@@ -35,4 +35,12 @@ const TOKYO: Mood = {
 };
 
 export const MOODS: Mood[] = [PARIS, ISTANBUL, TOKYO];
-export const moodFor = (chapter: number): Mood => MOODS[((chapter % MOODS.length) + MOODS.length) % MOODS.length];
+
+/** The album page of each city: there the scenery is all there is to see behind the cards, so it may be livelier. */
+const ALBUM: Mood[] = [
+  { ...PARIS, sky: [0x86cdf6, 0xffe2b0], sun: 0xfff3c4, hills: [0xb5dba2, 0x9dd193, 0x86c583] },
+  { ...ISTANBUL, sky: [0xffb99f, 0xffe1a6], sun: 0xfff4cc, hills: [0xf0a08c, 0xc7a0bd, 0x7cc3dc] },
+  { ...TOKYO, sky: [0xa3b6f5, 0xffcbd9], sun: 0xfff1e2, hills: [0xf7b1c6, 0xc9b9e6, 0x9bd1a4] },
+];
+
+export const moodFor = (chapter: number, album = false): Mood => (album ? ALBUM : MOODS)[((chapter % MOODS.length) + MOODS.length) % MOODS.length];

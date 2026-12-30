@@ -270,7 +270,7 @@ export function postcardThumb(
   return thumb;
 }
 
-/** One pixel per cell in light warm tones; stretched to size it blurs into a silhouette. */
+/** One pixel per cell in its own color, a little lighter; stretched to size it blurs into a hint of the picture. */
 function silhouette(scene: Phaser.Scene, level: LevelData, colors: number[]): string {
   const key = `pale:${level.id}`;
   if (scene.textures.exists(key)) return key;

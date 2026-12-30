@@ -100,8 +100,8 @@ export class Stage {
     this.resize();
   }
 
-  setChapter(chapter: number): void {
-    const mood = moodFor(chapter);
+  setChapter(chapter: number, album = false): void {
+    const mood = moodFor(chapter, album);
     if (mood === this.mood) return;
     this.mood = mood;
     this.backdrop.setMood(mood);

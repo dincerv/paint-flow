@@ -20,6 +20,9 @@ const TABS_Y = 196;
 const TAB_W = 216;
 const TAB_H = 66;
 
+/** Small print straight on the scenery, which is livelier here than behind a level. */
+const SOFT = '#54483e';
+
 const colX = (col: number) => GAME_W / 2 + (col - (COLS - 1) / 2) * (TILE_W + GAP);
 const rowY = (row: number) => GRID_TOP + row * (TILE_H + GAP);
 
@@ -42,13 +45,13 @@ export class MapScene extends Phaser.Scene {
   create(): void {
     this.cameras.main.setZoom(RENDER_SCALE).centerOn(GAME_W / 2, GAME_H / 2);
     app.stage.clearLevel();
-    app.stage.setChapter(this.chapter);
+    app.stage.setChapter(this.chapter, true);
     app.stage.dim = 0;
     app.stage.resize();
     const progress = app.progress;
 
     text(this, GAME_W / 2, 64, 'Paint Flow', 52);
-    text(this, GAME_W / 2, 112, `${progress.completedCount} / ${LEVELS.length} postcards collected`, 23, THEME.mutedCss);
+    text(this, GAME_W / 2, 112, `${progress.completedCount} / ${LEVELS.length} postcards collected`, 23, SOFT);
     const sound = iconButton(this, 662, 62, app.feedback.on ? 'sound' : 'mute', () => sound.setIcon(app.feedback.toggle() ? 'sound' : 'mute'));
 
     const chapter = CHAPTERS[this.chapter];
@@ -83,7 +86,7 @@ export class MapScene extends Phaser.Scene {
     const done = this.collected(index);
     const g = this.add.graphics();
     if (active) g.fillStyle(0x3b2e26, 0.14).fillRoundedRect(x - TAB_W / 2 + 2, TABS_Y - TAB_H / 2 + 5, TAB_W, TAB_H, 20);
-    g.fillStyle(active ? THEME.postcard : THEME.ivory, active ? 1 : 0.62).fillRoundedRect(x - TAB_W / 2, TABS_Y - TAB_H / 2, TAB_W, TAB_H, 20);
+    g.fillStyle(active ? THEME.postcard : THEME.ivory, active ? 1 : 0.86).fillRoundedRect(x - TAB_W / 2, TABS_Y - TAB_H / 2, TAB_W, TAB_H, 20);
     if (active) g.lineStyle(4, THEME.accent, 1).strokeRoundedRect(x - TAB_W / 2, TABS_Y - TAB_H / 2, TAB_W, TAB_H, 20);
     const label = text(this, x, TABS_Y, `${cityOf(name)} (${done}/${count})`, 24, done === count ? `#${THEME.good.toString(16)}` : active ? THEME.inkCss : THEME.mutedCss);
     label.setScale(Math.min(1, (TAB_W - 24) / label.width));
@@ -102,21 +105,21 @@ export class MapScene extends Phaser.Scene {
     const isCurrent = index === progress.current() && !completed;
 
     const card = this.add.graphics();
-    card.fillStyle(0x3b2e26, unlocked ? 0.14 : 0.06);
+    card.fillStyle(0x3b2e26, 0.14);
     card.fillRoundedRect(x - TILE_W / 2 + 2, y - TILE_H / 2 + 6, TILE_W, TILE_H, 20);
-    card.fillStyle(completed ? THEME.postcard : THEME.ivory, unlocked ? 1 : 0.72);
+    card.fillStyle(completed ? THEME.postcard : THEME.ivory, 1);
     card.fillRoundedRect(x - TILE_W / 2, y - TILE_H / 2, TILE_W, TILE_H, 20);
 
     const px = 154;
     const top = y - 15;
     const thumb = postcardThumb(this, level, x, top, px, completed ? 'color' : 'pale');
-    if (!completed) thumb.setAlpha(unlocked ? 0.9 : 0.5);
+    if (!unlocked) thumb.setAlpha(0.8);
     const label = text(this, x, y + 86, completed ? level.name : `Level ${index + 1}`, 19, unlocked ? THEME.inkCss : THEME.mutedCss);
     label.setScale(Math.min(1, (TILE_W - 20) / label.width));
 
     const corner = { x: x + px / 2 - 14, y: top + px / 2 - 18 };
     if (completed) stamp(this, corner.x, corner.y, 76, { ...level, day: progress.day(index) }).setAngle(-9);
-    else emptyStamp(this, corner.x, corner.y, 62, !!level.hard, level.hard ? THEME.hard : THEME.muted).setAlpha(unlocked ? 0.9 : 0.55);
+    else emptyStamp(this, corner.x, corner.y, 62, !!level.hard, level.hard ? THEME.hard : THEME.muted);
     if (level.hard && !completed) badge(this, x - px / 2 + 26, top - px / 2, 'HARD', THEME.hard, 13);
 
     if (!unlocked) this.lock(x, top);
@@ -153,22 +156,23 @@ export class MapScene extends Phaser.Scene {
     if (done === count) {
       citySeal(this, seal, y, 188, name, count).setAngle(-7);
       line(-18, cityOf(name), 36);
-      line(24, 'City complete!', 24, `#${THEME.good.toString(16)}`);
+      line(24, 'City complete!', 24, '#17523a');
     } else {
-      emptyStamp(this, seal, y, 164, true, THEME.muted).setAlpha(0.8);
-      text(this, seal, y, `${done}/${count}`, 30, THEME.mutedCss);
+      emptyStamp(this, seal, y, 164, true, 0x54483e);
+      text(this, seal, y, `${done}/${count}`, 30, SOFT);
       line(-18, 'City seal', 28);
-      line(20, `${count - done} more to go`, 22, THEME.mutedCss);
+      line(20, `${count - done} more to go`, 22, SOFT);
     }
   }
 
   private lock(x: number, y: number): void {
     const g = this.add.graphics().setDepth(DEPTH.hud);
-    g.lineStyle(7, THEME.lock, 1);
+    g.fillStyle(THEME.postcard, 0.94).fillCircle(x, y + 3, 36);
+    g.lineStyle(7, THEME.muted, 1);
     g.beginPath();
     g.arc(x, y - 8, 15, Math.PI, Math.PI * 2, false);
     g.strokePath();
-    g.fillStyle(THEME.lock, 1);
+    g.fillStyle(THEME.muted, 1);
     g.fillRoundedRect(x - 22, y - 8, 44, 34, 8);
     g.fillStyle(0xffffff, 0.8);
     g.fillCircle(x, y + 6, 5);
