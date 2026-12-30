@@ -21,6 +21,35 @@ npm run preview    # serves dist/ on http://localhost:4173, also on your network
 when you join the network again. `localhost` on the phone is the phone itself. `server.host` in `vite.config.ts` opens
 both servers to the network, so no `--host` is needed. Every address keeps its own progress.
 
+## Phone app (Capacitor)
+
+`ios/` and `android/` are the app projects. They show the same web build, so the game itself lives in `src/` only.
+
+```bash
+nvm use            # Node 24 (.nvmrc); the Capacitor commands refuse older ones, all others also run on 22
+npm run app        # build and copy it into both projects: after every change, before running the app
+npx cap open ios       # needs Xcode 27; pick your phone and press Run
+npx cap open android   # needs Android Studio 2026.1.4 or newer
+```
+
+Android without opening Android Studio, with the phone on USB and USB debugging allowed:
+
+```bash
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home" ANDROID_HOME=~/Library/Android/sdk
+cd android && ./gradlew installDebug
+```
+
+- `capacitor.config.ts` has the app id. It is final once the first build has been uploaded to a store.
+- Portrait only. The iOS project is for iPhone (iPads run it as an iPhone app). iPad support can be added later but
+  not taken away again.
+- iOS 16 and Android 8 or newer. `build.target` in `vite.config.ts` keeps the code readable for the oldest iPhones.
+- In the app progress is kept by the phone (Preferences), vibration on iPhones goes through Haptics, Android's back
+  button leads from a level to the album and from there out of the app (`BootScene.wirePhone`).
+- `ios/App/App/PrivacyInfo.xcprivacy` tells Apple why the app uses the settings storage. New plugins may need a line there.
+- `npm run icons` renders the pictures in `art/app/` to the app icon and launch screen of both projects, and to
+  `play-store-512.png` for the store page. The stamp itself is a small 3D scene, `art/app/stamp.html`; how to change it
+  is written at its top.
+
 ## Level pipeline (M2)
 
 ```bash
@@ -128,9 +157,9 @@ src/core/      pure TypeScript game logic, no Phaser imports (unit-tested)
 src/levels/    generated level JSON (npm run levels)
 src/game/      progress: collected postcards and the day of each, saved via services/storage. Damaged saves are read
                as far as they make sense, otherwise the game starts fresh
-src/services/  storage interface (localStorage now, Capacitor Preferences in M4)
+src/services/  storage interface: localStorage in a browser, Capacitor Preferences in the phone app
 src/utils/     feedback.ts: every sound (Web Audio, no files) and vibration, one method per thing that happens.
-               `vibrate()` in it is the only call to the device, so Capacitor Haptics goes there
+               `vibrate()` in it is the only call to the device (Capacitor Haptics in the iPhone app)
                analytics.ts: what players do, see below
 src/scenes/    Boot → Map (album and level select) → Game
   view/        2D: layout, theme, buttons, dialogs, thumbnails, stamps, the sheet after a win (Phaser, transparent canvas on top)
@@ -251,5 +280,6 @@ sent. An analytics SDK or an ad layer is called from `track` later. The autoplay
 - [x] **M2**: image-to-level pipeline, solver, 30 generated levels, progression / level select
 - [x] **M3** (light): end of a level, sounds and vibration, album with city seals. Left out on purpose for now: coins,
   boosters, daily reward / challenge
-- [ ] **M4**: ads / IAP / analytics services (mocks first), Capacitor Android then iOS
+- [ ] **M4**: Capacitor projects for iOS (not built yet) and Android (runs on the emulator); ads / IAP / analytics services
+  (mocks first)
 - [ ] **M5**: polish, sound / haptics settings, privacy policy, store listing

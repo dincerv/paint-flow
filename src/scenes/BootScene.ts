@@ -1,11 +1,13 @@
+import { App } from '@capacitor/app';
+import { Capacitor, SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core';
 import Phaser from 'phaser';
 import { app } from '../game/app';
 import { Progress } from '../game/progress';
 import { LEVELS } from '../levels';
-import { LocalStorageStore } from '../services/storage';
+import { deviceStore } from '../services/storage';
 import { Analytics } from '../utils/analytics';
 import { Feedback } from '../utils/feedback';
-import type { GameSceneData } from './GameScene';
+import type { GameScene, GameSceneData } from './GameScene';
 import { Stage } from './stage/Stage';
 import { FrameWatch, parseQuality, type Tier } from './stage/quality';
 
@@ -26,9 +28,10 @@ export class BootScene extends Phaser.Scene {
   }
 
   private async boot(): Promise<void> {
-    const store = new LocalStorageStore();
+    const store = deviceStore();
     [app.progress, app.feedback, app.analytics] = await Promise.all([Progress.load(store, LEVELS), Feedback.load(store), Analytics.load(store)]);
     this.wireFeedback();
+    this.wirePhone();
     const params = new URLSearchParams(window.location.search);
     this.createStage(parseQuality(params.get('quality')) ?? 'auto');
     if (params.has('level') || params.has('autoplay')) {
@@ -56,6 +59,25 @@ export class BootScene extends Phaser.Scene {
     this.game.events.on(Phaser.Core.Events.VISIBLE, () => {
       this.game.loop.wake();
       app.feedback.wake();
+    });
+  }
+
+  /**
+   * What only the Android app has: the back button or gesture, and the system's buttons below the game. (The clock
+   * and battery always stand on a light sky, see capacitor.config.ts.)
+   */
+  private wirePhone(): void {
+    if (Capacitor.getPlatform() !== 'android') return;
+    const scenes = this.game.scene;
+    const bar = SystemBarType.NavigationBar;
+    // Dark buttons on the light album page, light ones on the dark table of a level.
+    for (const [key, style] of [['Map', SystemBarsStyle.Light], ['Game', SystemBarsStyle.Dark]] as const) {
+      scenes.getScene(key)!.events.on(Phaser.Scenes.Events.START, () => void SystemBars.setStyle({ style, bar }).catch(() => {}));
+    }
+    // From a level back to the album, from the album out of the app.
+    void App.addListener('backButton', () => {
+      if (scenes.isActive('Game')) (scenes.getScene('Game') as GameScene).toMap();
+      else void App.minimizeApp();
     });
   }
 

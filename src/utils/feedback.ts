@@ -1,3 +1,5 @@
+import { Capacitor } from '@capacitor/core';
+import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import type { KeyValueStore } from '../services/storage';
 
 const KEY = 'sound';
@@ -15,12 +17,27 @@ export function runPitch(hit: number): number {
   return 392 * 2 ** ((PENTATONIC[i % 5] + 12 * Math.floor(i / 5)) / 12);
 }
 
+/** iPhones do not shake for a time but tap with a strength: a longer shake becomes a stronger tap. */
+export function taps(pattern: number | number[]): { at: number; style: ImpactStyle }[] {
+  let at = 0;
+  return [pattern].flat().flatMap((ms, i) => {
+    const tap = { at, style: ms < 15 ? ImpactStyle.Light : ms < 30 ? ImpactStyle.Medium : ImpactStyle.Heavy };
+    at += ms;
+    return i % 2 ? [] : [tap];
+  });
+}
+
 /**
- * The one place that shakes the device, in ms (on, off, on ...). For Capacitor, put its Haptics plugin here.
- * Where nothing can vibrate (iOS Safari, desktop) or it is not allowed, nothing happens.
+ * The one place that shakes the device, in ms (on, off, on ...). The iPhone app needs the Haptics plugin;
+ * Android, app or browser, takes the pattern as it is. Where nothing can vibrate (iOS Safari, desktop) or it is
+ * not allowed, nothing happens.
  */
 function vibrate(pattern: number | number[]): void {
   try {
+    if (Capacitor.getPlatform() === 'ios') {
+      for (const { at, style } of taps(pattern)) setTimeout(() => void Haptics.impact({ style }).catch(() => {}), at);
+      return;
+    }
     const nav = globalThis.navigator;
     // Browsers log an error if a page vibrates before anyone has touched it.
     if (nav?.userActivation?.hasBeenActive !== false) nav?.vibrate?.(pattern);

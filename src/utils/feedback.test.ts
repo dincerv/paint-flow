@@ -1,6 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { Capacitor } from '@capacitor/core';
+import { Haptics } from '@capacitor/haptics';
 import { MemoryStore } from '../services/storage';
-import { Feedback, runPitch } from './feedback';
+import { Feedback, runPitch, taps } from './feedback';
+
+vi.mock('@capacitor/haptics', async (original) => ({ ...(await original<object>()), Haptics: { impact: vi.fn(async () => {}) } }));
 
 /** Everything the game can play. */
 const playAll = (f: Feedback) => {
@@ -10,7 +14,10 @@ const playAll = (f: Feedback) => {
   for (const k of ['launch', 'pop', 'tray', 'warn', 'no', 'lose', 'sprinkle', 'join', 'win', 'stamp', 'slot', 'city'] as const) f[k]();
 };
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 
 describe('feedback', () => {
   it('climbs gently and never falls or runs away', () => {
@@ -48,6 +55,20 @@ describe('feedback', () => {
     f.stamp();
     f.peel(); // one of many
     expect(vibrate).toHaveBeenCalledTimes(2);
+  });
+
+  it('turns the shakes into taps in the iPhone app', async () => {
+    expect(taps(8)).toEqual([{ at: 0, style: 'LIGHT' }]);
+    expect(taps([35, 30, 15])).toEqual([{ at: 0, style: 'HEAVY' }, { at: 65, style: 'MEDIUM' }]);
+    vi.useFakeTimers();
+    const vibrate = vi.fn();
+    vi.stubGlobal('navigator', { vibrate });
+    vi.spyOn(Capacitor, 'getPlatform').mockReturnValue('ios');
+    (await Feedback.load(new MemoryStore())).stamp();
+    vi.runAllTimers();
+    vi.useRealTimers();
+    expect(Haptics.impact).toHaveBeenCalledTimes(2);
+    expect(vibrate).not.toHaveBeenCalled();
   });
 
   it('plays every sound, and none of them once muted', async () => {

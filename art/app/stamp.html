@@ -1,0 +1,116 @@
+<!doctype html>
+<!-- The picture of the app icon: a stamp with the Eiffel Tower and three tiles, in 3D.
+     To change it: npm run dev, open http://localhost:5173/art/app/stamp.html, edit below, click the picture to
+     save it, put it here as stamp.png and run npm run icons. The red behind it is background.svg. -->
+<title>…</title>
+<style>
+  body { margin: 0; background: url(background.svg) 0 0 / 1024px no-repeat; }
+  canvas { display: block; cursor: pointer; }
+</style>
+<script type="module">
+  import * as THREE from 'three';
+  import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+  import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+  const PICTURE = '/levels/eiffel'; // .png and .finish.png
+  const TILES = [
+    { color: '#3fb255', x: 0.85, y: -0.87, turn: 0.1 },
+    { color: '#ffb91f', x: 0.1, y: -1.0, turn: 0.02 },
+    { color: '#5bb8f5', x: 0.97, y: -0.08, turn: 0.14 },
+  ];
+  const TILE = 0.78;
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(2);
+  renderer.setSize(1024, 1024);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.VSMShadowMap;
+  document.body.append(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.55;
+  const sun = new THREE.DirectionalLight('#fff4e0', 2.1);
+  sun.position.set(-4, 5, 8);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.radius = 7;
+  sun.shadow.blurSamples = 20;
+  sun.shadow.bias = -0.0006;
+  Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 0.1, far: 40 });
+  scene.add(sun);
+  const camera = new THREE.PerspectiveCamera(20, 1, 0.1, 100);
+  camera.position.set(0, -1, 11);
+  camera.lookAt(0, 0, 0);
+
+  const add = (parent, geometry, material) => {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.castShadow = mesh.receiveShadow = true;
+    parent.add(mesh);
+    return mesh;
+  };
+  const drawn = (width, height, draw) => {
+    const canvas = Object.assign(document.createElement('canvas'), { width, height });
+    draw(canvas.getContext('2d'));
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = 16;
+    return texture;
+  };
+  /** Shows nothing but the shadow that falls on it. */
+  const shadowOn = (w, h, z, color) => {
+    const plane = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.ShadowMaterial({ opacity: 0.35, color }));
+    plane.position.z = z;
+    plane.receiveShadow = true;
+    return plane;
+  };
+
+  // ---- the stamp: paper with a row of holes on every edge, and the picture, which keeps its colours
+  const stamp = new THREE.Group();
+  const paper = drawn(1220, 1320, (c) => {
+    c.fillStyle = '#fffaf0';
+    c.fillRect(0, 0, 1220, 1320);
+    c.globalCompositeOperation = 'destination-out';
+    const hole = (x, y) => { c.beginPath(); c.arc(x, y, 46, 0, 7); c.fill(); };
+    for (let i = 0; i <= 8; i++) { hole((i * 1220) / 8, 0); hole((i * 1220) / 8, 1320); }
+    for (let i = 0; i <= 9; i++) { hole(0, (i * 1320) / 9); hole(1220, (i * 1320) / 9); }
+  });
+  add(stamp, new THREE.PlaneGeometry(3.05, 3.3), new THREE.MeshStandardMaterial({ map: paper, alphaTest: 0.5, roughness: 0.9, side: THREE.DoubleSide }))
+    .customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: paper, alphaTest: 0.5 });
+  const load = (src) => new Promise((done) => Object.assign(new Image(), { onload() { done(this); }, src }));
+  const layers = await Promise.all([load(`${PICTURE}.png`), load(`${PICTURE}.finish.png`)]);
+  const picture = drawn(1024, 1024, (c) => layers.forEach((image) => c.drawImage(image, 0, 0, 1024, 1024)));
+  const print = new THREE.Mesh(new THREE.PlaneGeometry(2.42, 2.67), new THREE.MeshBasicMaterial({ map: picture }));
+  print.position.z = 0.004;
+  stamp.add(print, shadowOn(2.42, 2.67, 0.006, '#10203a'));
+  stamp.position.z = 0.18;
+  stamp.rotation.z = 0.09;
+  scene.add(stamp, shadowOn(20, 20, 0, '#4d0b04'));
+
+  // ---- the tiles, as in the game: a glossy body with a lighter, matt top and a glint
+  const plastic = (color, more) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.34, clearcoat: 0.7, clearcoatRoughness: 0.18, ...more });
+  const glint = drawn(300, 70, (c) => { c.fillStyle = 'rgba(255,255,255,.72)'; c.beginPath(); c.roundRect(3, 3, 294, 64, 32); c.fill(); });
+  for (const { color, x, y, turn } of TILES) {
+    const tile = new THREE.Group();
+    add(tile, new RoundedBoxGeometry(0.965, 0.965, 0.42, 8, 0.13), plastic(color)).position.z = 0.21;
+    const top = new THREE.Color(color).lerp(new THREE.Color('#fff'), 0.16);
+    add(tile, new RoundedBoxGeometry(0.74, 0.74, 0.14, 10, 0.065), plastic(top, { roughness: 0.62, clearcoat: 0, envMapIntensity: 0.55, specularIntensity: 0.35 })).position.z = 0.39;
+    const light = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.07), new THREE.MeshBasicMaterial({ map: glint, transparent: true, depthWrite: false }));
+    light.position.set(-0.14, 0.255, 0.462);
+    tile.add(light);
+    tile.scale.setScalar(TILE);
+    tile.position.set(x, y, 0.2);
+    tile.rotation.z = turn;
+    scene.add(tile);
+  }
+
+  renderer.render(scene, camera);
+  /** Half the size it was drawn in, for smooth edges. */
+  const save = document.createElement('canvas');
+  save.width = save.height = 1024;
+  const out = save.getContext('2d');
+  out.imageSmoothingQuality = 'high';
+  out.drawImage(renderer.domElement, 0, 0, 1024, 1024);
+  renderer.domElement.onclick = () => Object.assign(document.createElement('a'), { href: save.toDataURL(), download: 'stamp.png' }).click();
+  document.title = 'Stamp ready: click it to save';
+</script>

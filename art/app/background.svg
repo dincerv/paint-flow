@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<!-- Behind the stamp of the app icon. Rendered by npm run icons. -->
+<defs><radialGradient id="bg" cx=".5" cy=".47" r=".78" fx=".5" fy=".42"><stop offset="0" stop-color="#ff8a6a"/><stop offset=".55" stop-color="#ee4f38"/><stop offset="1" stop-color="#c9301f"/></radialGradient></defs>
+<rect width="1024" height="1024" fill="url(#bg)"/>
+</svg>

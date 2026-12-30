@@ -470,7 +470,8 @@ export class GameScene extends Phaser.Scene {
     this.scene.restart({ levelIndex: index, autoplay: this.autoplay } satisfies GameSceneData);
   }
 
-  private toMap(): void {
+  /** Also what the back button of an Android phone does. */
+  toMap(): void {
     this.track('album_open');
     this.scene.start('Map', { chapter: chapterOf(this.levelIndex) } satisfies MapSceneData);
   }
