@@ -1,0 +1,71 @@
+{
+  "id": "L012",
+  "name": "Turkish Tea",
+  "location": "Istanbul, Türkiye",
+  "chapter": "Istanbul, Türkiye",
+  "size": 18,
+  "palette": [
+    "#4491d4",
+    "#ad2f22",
+    "#eff3f7",
+    "#f0b740"
+  ],
+  "grid": [
+    ".0000000000000000.",
+    "000000000000000000",
+    "000000000000000000",
+    "000000222222000000",
+    "000002222222200000",
+    "000000211111000000",
+    "000000211111000000",
+    "000000211111000000",
+    "000000011110000000",
+    "000000011110000000",
+    "000000011111000000",
+    "000000111111000000",
+    "000000111111000000",
+    "000000111111000000",
+    "000222211112222200",
+    "002222222222222200",
+    "000033333333330000",
+    ".0000000000000000."
+  ],
+  "beltCapacity": 5,
+  "traySlots": 3,
+  "hard": false,
+  "art": "art/istanbul/tea.svg",
+  "image": "levels/tea.png",
+  "finish": {
+    "image": "levels/tea.finish.png",
+    "label": "Add sugar and steam"
+  },
+  "queue": [
+    [
+      { "color": 0, "ammo": 10 },
+      { "color": 0, "ammo": 30 },
+      { "color": 3, "ammo": 10 },
+      { "color": 0, "ammo": 30 },
+      { "color": 0, "ammo": 20 },
+      { "color": 1, "ammo": 10 },
+      { "color": 1, "ammo": 10 }
+    ],
+    [
+      { "color": 0, "ammo": 20 },
+      { "color": 0, "ammo": 20 },
+      { "color": 2, "ammo": 30 },
+      { "color": 2, "ammo": 10 },
+      { "color": 0, "ammo": 20 },
+      { "color": 1, "ammo": 10 },
+      { "color": 1, "ammo": 10 }
+    ],
+    [
+      { "color": 0, "ammo": 10 },
+      { "color": 0, "ammo": 10 },
+      { "color": 0, "ammo": 20 },
+      { "color": 0, "ammo": 10 },
+      { "color": 0, "ammo": 20 },
+      { "color": 1, "ammo": 10 }
+    ]
+  ],
+  "difficulty": 22
+}

@@ -1,0 +1,50 @@
+{
+  "id": "L003",
+  "name": "Macaron",
+  "location": "Paris, France",
+  "chapter": "Paris, France",
+  "size": 12,
+  "palette": [
+    "#343f8d",
+    "#e96e95",
+    "#fee8cd"
+  ],
+  "grid": [
+    ".0000000000.",
+    "000000000000",
+    "000222211000",
+    "002222111100",
+    "011111111110",
+    "002111111200",
+    "022222222220",
+    "022222222220",
+    "011111111110",
+    "001111111100",
+    "000000000000",
+    ".0000000000."
+  ],
+  "beltCapacity": 5,
+  "traySlots": 3,
+  "hard": false,
+  "art": "art/paris/macaron.svg",
+  "image": "levels/macaron.png",
+  "finish": {
+    "image": "levels/macaron.finish.png",
+    "label": "Add the sprinkles"
+  },
+  "queue": [
+    [
+      { "color": 0, "ammo": 30 },
+      { "color": 0, "ammo": 30 },
+      { "color": 2, "ammo": 20 },
+      { "color": 1, "ammo": 10 }
+    ],
+    [
+      { "color": 0, "ammo": 10 },
+      { "color": 1, "ammo": 20 },
+      { "color": 1, "ammo": 10 },
+      { "color": 2, "ammo": 10 }
+    ]
+  ],
+  "difficulty": 11
+}

@@ -1,0 +1,48 @@
+{
+  "id": "L002",
+  "name": "Baguette",
+  "location": "Paris, France",
+  "chapter": "Paris, France",
+  "size": 12,
+  "palette": [
+    "#ea635b",
+    "#ecb971"
+  ],
+  "grid": [
+    ".0000000000.",
+    "000000000100",
+    "000000011110",
+    "000000111110",
+    "000001111100",
+    "000011111000",
+    "000111110000",
+    "001111100000",
+    "011111000000",
+    "011110000000",
+    "001000000000",
+    ".0000000000."
+  ],
+  "beltCapacity": 5,
+  "traySlots": 3,
+  "hard": false,
+  "art": "art/paris/baguette.svg",
+  "image": "levels/baguette.png",
+  "finish": {
+    "image": "levels/baguette.finish.png",
+    "label": "Sprinkle the seeds"
+  },
+  "queue": [
+    [
+      { "color": 0, "ammo": 10 },
+      { "color": 0, "ammo": 20 },
+      { "color": 1, "ammo": 20 },
+      { "color": 1, "ammo": 20 }
+    ],
+    [
+      { "color": 0, "ammo": 20 },
+      { "color": 0, "ammo": 20 },
+      { "color": 0, "ammo": 30 }
+    ]
+  ],
+  "difficulty": 8
+}

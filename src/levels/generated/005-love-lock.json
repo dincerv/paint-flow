@@ -1,0 +1,52 @@
+{
+  "id": "L005",
+  "name": "Love Lock",
+  "location": "Paris, France",
+  "chapter": "Paris, France",
+  "size": 12,
+  "palette": [
+    "#50a4de",
+    "#d93a50",
+    "#f3c951"
+  ],
+  "grid": [
+    ".0002222000.",
+    "000220022000",
+    "000220022000",
+    "001110011100",
+    "011111111110",
+    "011112211110",
+    "011122221110",
+    "001112211100",
+    "001111111100",
+    "000011110000",
+    "000001100000",
+    ".0000000000."
+  ],
+  "beltCapacity": 5,
+  "traySlots": 2,
+  "hard": true,
+  "art": "art/paris/love-lock.svg",
+  "image": "levels/love-lock.png",
+  "finish": {
+    "image": "levels/love-lock.finish.png",
+    "label": "Fill it with love"
+  },
+  "queue": [
+    [
+      { "color": 0, "ammo": 20 },
+      { "color": 1, "ammo": 20 },
+      { "color": 0, "ammo": 20 },
+      { "color": 1, "ammo": 10 },
+      { "color": 0, "ammo": 10 }
+    ],
+    [
+      { "color": 1, "ammo": 10 },
+      { "color": 1, "ammo": 10 },
+      { "color": 0, "ammo": 20 },
+      { "color": 2, "ammo": 10 },
+      { "color": 2, "ammo": 10 }
+    ]
+  ],
+  "difficulty": 22
+}

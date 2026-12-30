@@ -1,0 +1,68 @@
+{
+  "id": "L013",
+  "name": "Evil Eye Bead",
+  "location": "Istanbul, Türkiye",
+  "chapter": "Istanbul, Türkiye",
+  "size": 18,
+  "palette": [
+    "#f8be3c",
+    "#19358e",
+    "#f3f7fb",
+    "#3f99db"
+  ],
+  "grid": [
+    ".0000000000000000.",
+    "000000001100000000",
+    "000001111111100000",
+    "000011111111110000",
+    "000111122221111000",
+    "001112222222211100",
+    "001122233332221100",
+    "001122333333221100",
+    "011122311113221110",
+    "011123311113321110",
+    "011122331133221110",
+    "001122333333221100",
+    "001112233332211100",
+    "000111222222111000",
+    "000111122221111000",
+    "000011111111110000",
+    "000000111111000000",
+    ".0000000000000000."
+  ],
+  "beltCapacity": 5,
+  "traySlots": 3,
+  "hard": false,
+  "art": "art/istanbul/nazar.svg",
+  "image": "levels/nazar.png",
+  "finish": {
+    "image": "levels/nazar.finish.png",
+    "label": "Make it sparkle"
+  },
+  "queue": [
+    [
+      { "color": 0, "ammo": 30 },
+      { "color": 0, "ammo": 30 },
+      { "color": 1, "ammo": 30 },
+      { "color": 2, "ammo": 20 },
+      { "color": 1, "ammo": 20 },
+      { "color": 3, "ammo": 20 }
+    ],
+    [
+      { "color": 0, "ammo": 30 },
+      { "color": 0, "ammo": 10 },
+      { "color": 2, "ammo": 10 },
+      { "color": 1, "ammo": 30 },
+      { "color": 2, "ammo": 10 },
+      { "color": 3, "ammo": 10 }
+    ],
+    [
+      { "color": 1, "ammo": 10 },
+      { "color": 0, "ammo": 20 },
+      { "color": 0, "ammo": 10 },
+      { "color": 1, "ammo": 20 },
+      { "color": 2, "ammo": 10 }
+    ]
+  ],
+  "difficulty": 13
+}

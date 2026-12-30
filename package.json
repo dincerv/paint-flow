@@ -1,0 +1,32 @@
+{
+  "name": "paint-flow",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tools",
+    "art": "tsx tools/render-art.ts",
+    "generate-levels": "tsx scripts/generate-levels.ts",
+    "levels": "tsx tools/build-levels.ts",
+    "solve": "tsx tools/solve.ts src/levels/generated/*.json",
+    "art:preview": "tsx tools/preview.ts"
+  },
+  "dependencies": {
+    "phaser": "^4.3.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

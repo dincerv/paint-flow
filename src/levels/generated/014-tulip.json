@@ -1,0 +1,66 @@
+{
+  "id": "L014",
+  "name": "Tulip",
+  "location": "Istanbul, Türkiye",
+  "chapter": "Istanbul, Türkiye",
+  "size": 18,
+  "palette": [
+    "#c8e9fb",
+    "#5bb63c",
+    "#98162e",
+    "#e72c3f"
+  ],
+  "grid": [
+    ".0000000000000000.",
+    "000000000000000000",
+    "000000003300000000",
+    "000020033330020000",
+    "000022333333220000",
+    "000022333333220000",
+    "000022333333220000",
+    "000002333333200000",
+    "000002333333200000",
+    "000112333333211000",
+    "000111333333111000",
+    "000011103301110000",
+    "000011101101110000",
+    "000001111111100000",
+    "000000111111000000",
+    "000000111111000000",
+    "000000011110000000",
+    ".0000000110000000."
+  ],
+  "beltCapacity": 5,
+  "traySlots": 3,
+  "hard": false,
+  "art": "art/istanbul/tulip.svg",
+  "image": "levels/tulip.png",
+  "finish": {
+    "image": "levels/tulip.finish.png",
+    "label": "Sprinkle the dew"
+  },
+  "queue": [
+    [
+      { "color": 0, "ammo": 20 },
+      { "color": 0, "ammo": 30 },
+      { "color": 0, "ammo": 20 },
+      { "color": 0, "ammo": 10 },
+      { "color": 3, "ammo": 20 }
+    ],
+    [
+      { "color": 0, "ammo": 20 },
+      { "color": 1, "ammo": 20 },
+      { "color": 3, "ammo": 20 },
+      { "color": 0, "ammo": 20 },
+      { "color": 1, "ammo": 30 }
+    ],
+    [
+      { "color": 0, "ammo": 20 },
+      { "color": 0, "ammo": 30 },
+      { "color": 0, "ammo": 30 },
+      { "color": 3, "ammo": 10 },
+      { "color": 2, "ammo": 20 }
+    ]
+  ],
+  "difficulty": 29
+}

@@ -1,0 +1,67 @@
+{
+  "id": "L006",
+  "name": "Eiffel Tower",
+  "location": "Paris, France",
+  "chapter": "Paris, France",
+  "size": 18,
+  "palette": [
+    "#94d0f4",
+    "#68597b",
+    "#7ac372"
+  ],
+  "grid": [
+    ".0000000000000000.",
+    "000000001100000000",
+    "000000001100000000",
+    "000000001100000000",
+    "000000001100000000",
+    "000000001100000000",
+    "000000001100000000",
+    "000000001100000000",
+    "000000011110000000",
+    "000000011110000000",
+    "000000011110000000",
+    "000000110011000000",
+    "000000110011000000",
+    "000001111111100000",
+    "000001100001100000",
+    "222011000000110222",
+    "222222222222222222",
+    ".2222222222222222."
+  ],
+  "beltCapacity": 5,
+  "traySlots": 3,
+  "hard": false,
+  "art": "art/paris/eiffel.svg",
+  "image": "levels/eiffel.png",
+  "finish": {
+    "image": "levels/eiffel.finish.png",
+    "label": "Add the clouds"
+  },
+  "queue": [
+    [
+      { "color": 2, "ammo": 20 },
+      { "color": 0, "ammo": 10 },
+      { "color": 0, "ammo": 10 },
+      { "color": 1, "ammo": 30 },
+      { "color": 0, "ammo": 10 },
+      { "color": 0, "ammo": 30 }
+    ],
+    [
+      { "color": 0, "ammo": 20 },
+      { "color": 0, "ammo": 30 },
+      { "color": 2, "ammo": 20 },
+      { "color": 0, "ammo": 20 },
+      { "color": 0, "ammo": 20 },
+      { "color": 1, "ammo": 20 }
+    ],
+    [
+      { "color": 0, "ammo": 10 },
+      { "color": 0, "ammo": 10 },
+      { "color": 0, "ammo": 20 },
+      { "color": 0, "ammo": 10 },
+      { "color": 0, "ammo": 30 }
+    ]
+  ],
+  "difficulty": 11
+}

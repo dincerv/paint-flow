@@ -1,0 +1,67 @@
+{
+  "id": "L007",
+  "name": "Arc de Triomphe",
+  "location": "Paris, France",
+  "chapter": "Paris, France",
+  "size": 18,
+  "palette": [
+    "#79bfef",
+    "#f7e8c7",
+    "#485478"
+  ],
+  "grid": [
+    ".0000000000000000.",
+    "000000000000000000",
+    "001111111111111100",
+    "000221212212122000",
+    "001211212212112100",
+    "002222222222222200",
+    "001111111111111100",
+    "001111111111111100",
+    "001111122221111100",
+    "001111220002111100",
+    "001111200002111100",
+    "001111200000111100",
+    "001111200002111100",
+    "001111200002111100",
+    "001111200002111100",
+    "001111200002111100",
+    "222222222222222222",
+    ".2222222222222222."
+  ],
+  "beltCapacity": 5,
+  "traySlots": 3,
+  "hard": false,
+  "art": "art/paris/arc.svg",
+  "image": "levels/arc.png",
+  "finish": {
+    "image": "levels/arc.finish.png",
+    "label": "Add the flag and clouds"
+  },
+  "queue": [
+    [
+      { "color": 0, "ammo": 10 },
+      { "color": 0, "ammo": 20 },
+      { "color": 0, "ammo": 10 },
+      { "color": 2, "ammo": 10 },
+      { "color": 1, "ammo": 30 },
+      { "color": 1, "ammo": 30 }
+    ],
+    [
+      { "color": 0, "ammo": 20 },
+      { "color": 0, "ammo": 20 },
+      { "color": 2, "ammo": 20 },
+      { "color": 1, "ammo": 10 },
+      { "color": 0, "ammo": 30 },
+      { "color": 1, "ammo": 10 }
+    ],
+    [
+      { "color": 2, "ammo": 20 },
+      { "color": 0, "ammo": 10 },
+      { "color": 1, "ammo": 30 },
+      { "color": 1, "ammo": 10 },
+      { "color": 2, "ammo": 30 }
+    ]
+  ],
+  "difficulty": 16
+}
